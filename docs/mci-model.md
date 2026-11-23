@@ -26,7 +26,7 @@ where $$\hat{p}_{ij}$$ is the estimated interaction probability (or market share
 
 Instead of substituting the estimated parameters into the formula above, one can also use the *inverse log-centering transformation*[<a href="#ref-2">2</a>]:
 
-$$\hat{p}_{ij} = \frac{\exp{\sum_{h=1}^H \hat{\gamma}_h \log \frac{A_{h_j}}{\widetilde{A}_{h_j}}}} {\sum_{j=1}^J \exp{\sum_{h=1}^H \hat{\gamma}_h \log \frac{A_{h_j}}{\widetilde{A}_{h_j}}}}$$
+$$\hat{p}_{ij} = \frac{\exp{\sum_{h=1}^H \hat{\gamma}_h \log \frac{A_{h_j}}{\widetilde{A}_{h}}}} {\sum_{j=1}^J \exp{\sum_{h=1}^H \hat{\gamma}_h \log \frac{A_{h_j}}{\widetilde{A}_{h}}}}$$
 
 ## Empirical application
 
@@ -64,7 +64,7 @@ $$z_{h_j} = \frac{A_{h_{j}}-\bar{A_{h}}}{\sigma_{A_{h}}}$$
 
 where $$z_{h_j}$$ is the z-score of $$A_{h_{j}}$$, and $$\bar{A_{h}}$$ and $$\sigma_{A_{h}}$$ are the arithmetic mean and the standard deviation of $$A_{h_{j}}$$.
 
-$$\zeta_{h_j} = \begin{cases} 1+z_{h_j}^2 & \text{if } z_{h_j > 0} \\ \frac{1}{1+z_{h_j}}^2 & \text{if } z_{h_j} \le 0 \end{cases}$$
+$$\zeta_{h_j} = \begin{cases} 1+z_{h_j}^2 & \text{if } z_{h_j} > 0 \\ \frac{1}{1+z_{h_j}}^2 & \text{if } z_{h_j} \le 0 \end{cases}$$
 
 where $$\zeta_{h_j}$$ is the zeta-squared value of $$A_{h_{j}}$$.
 
