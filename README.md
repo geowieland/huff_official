@@ -34,7 +34,7 @@ Thomas Wieland [ORCID](https://orcid.org/0000-0001-5168-9846) [EMail](mailto:geo
 
 If you use this software, please cite:
 
-Wieland, T. (2026). huff: Market Area Analysis in Python (Version 1.9.16) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18639559
+Wieland, T. (2026). huff: Market Area Analysis in Python (Version 1.9.17) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18639559
 
 
 ## Installation
@@ -255,9 +255,11 @@ Wieland T (2018) Competitive locations of grocery stores in the local supply con
 This software was developed without the use of AI-generated code. GitHub Copilot in Microsoft Visual Studio Code using the GPT-5 mini model (by OpenAI) was used to assist in drafting and refining docstrings for documentation. The corresponding guidelines and constraints defined by the author are documented in `AGENTS-docstrings.md` in the [public GitHub repository](https://github.com/geowieland/huff_official). The text of the methodological handbook was written without the use of AI tools. ChatGPT, running with GPT-6 Luna, was used to construct the template for the default HTML layout.
 
 
-## What's new (v1.9.16)
+## What's new (v1.9.17)
 
 - Bugfixes:
-  - Fixed bug related to incorrect sorting of isochrones (when donut = True) in `models.get_isochrones()`
+  - Test data correctly included in PyPI distribution of the `huff` package
 - Other:
-  - `ors.Client.isochrone()` and `ors.Client.matrix()` now display the remaining ORS rate limit (if verbose = True)
+  - `examples` folder now included in PyPI distribution of the `huff` package
+  - Extended test script (GitHub Actions)
+  - Updates in README description (AI Usage Statement)

@@ -4,14 +4,16 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.0.0
-# Last update: 2026-10-03 10:47
+# Version:     1.1.0
+# Last update: 2026-12-03 20:09
 # Copyright (c) 2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
 
 def test_import_huff():
-    """Test if huff package can be imported and info() function works."""
+    """
+    Test if huff package can be imported and info() function works.
+    """
 
     import huff
 
@@ -19,12 +21,17 @@ def test_import_huff():
 
 
 def test_huff():
-    """Test if huff package functions work with test data."""
+
+    """
+    Test if essential huff package functions work with test data.
+    """
 
     from pathlib import Path
+    import pandas as pd
 
     from huff.models import create_interaction_matrix
     from huff.data_management import load_geodata
+    from huff.models import CustomerOrigins, SupplyLocations, InteractionMatrix, HuffModel, MCIModel
 
     # Dealing with customer origins (statistical districts):
 
@@ -40,6 +47,8 @@ def test_huff():
     # Loading customer origins (shapefile)
 
     assert Haslach is not None
+    assert isinstance(Haslach, CustomerOrigins)
+    # Haslach must be a CustomerOrigins object
 
     Haslach_buf = Haslach.buffers(
         segments_distance=[500,1000,1500],
@@ -49,6 +58,8 @@ def test_huff():
     # Buffers for customer origins
 
     assert Haslach_buf is not None
+    assert isinstance(Haslach, CustomerOrigins)
+    # Haslach must be a CustomerOrigins object
 
     Haslach.summary()
     # Summary of customer origins
@@ -83,6 +94,8 @@ def test_huff():
     # Loading supply locations (shapefile)
 
     assert Haslach_supermarkets is not None
+    assert isinstance(Haslach_supermarkets, SupplyLocations)
+    # Haslach_supermarkets must be a SupplyLocations object
 
     Haslach_supermarkets.summary()
     # Summary of supply locations
@@ -113,6 +126,8 @@ def test_huff():
     # Creating interaction matrix
 
     assert haslach_interactionmatrix is not None
+    assert isinstance(haslach_interactionmatrix, InteractionMatrix)
+    # haslach_interactionmatrix must be an InteractionMatrix object
 
     haslach_interactionmatrix.transport_costs(
         network=False,
@@ -131,6 +146,8 @@ def test_huff():
     # Result of class HuffModel
 
     assert huff_model is not None
+    assert isinstance(huff_model, HuffModel)
+    # huff_model must be a HuffModel object
 
     huff_model.summary()
     # Summary of Huff model
@@ -139,12 +156,20 @@ def test_huff():
     # Log of Huff model
 
     huff_model_interactionmatrix = huff_model.get_interaction_matrix_df()
+    # Extract interaction matrix from Huff model object
+
+    assert len(huff_model_interactionmatrix) == 32
+    # 4 customer origins and 8 supply locations result in 32 customer flows
+
     print(huff_model_interactionmatrix)
     # Showing interaction matrix
 
     huff_model_marketareas = huff_model.get_market_areas_df()
     print(huff_model_marketareas)
     # Showing total market areas
+
+    assert huff_model_marketareas is not None
+    assert isinstance(huff_model_marketareas, pd.DataFrame)
 
 
     # Maximum Likelihood fit for Huff Model:
@@ -164,6 +189,8 @@ def test_huff():
     # Result of class HuffModel
 
     assert huff_model_fit is not None
+    assert isinstance(huff_model_fit, HuffModel)
+    # huff_model_fit must be a HuffModel object
 
     huff_model_fit.summary()
     # Huff model summary
@@ -173,6 +200,10 @@ def test_huff():
 
     mci_fit = huff_model.mci_fit(verbose=True)
     # Fitting via MCI
+
+    assert mci_fit is not None
+    assert isinstance(mci_fit, MCIModel)
+    # mci_fit must be of class MCIModel
 
     mci_fit.show_log()
 
@@ -187,5 +218,3 @@ def test_huff():
 
     mci_fit.show_log()
     # Log of MCIModel object
-
-    assert mci_fit is not None

@@ -4,14 +4,14 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.0.33
-# Last update: 2026-11-09 17:52
+# Version:     1.0.34
+# Last update: 2026-12-03 20:09
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
 
 PACKAGE_NAME = "huff"
-PACKAGE_VERSION = "1.9.16"
+PACKAGE_VERSION = "1.9.17"
 PACKAGE_AUTHOR = "Thomas Wieland"
 PACKAGE_AUTHOR_EMAIL = "geowieland@googlemail.com"
 

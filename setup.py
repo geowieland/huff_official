@@ -7,10 +7,19 @@ def read_README():
     
 setup(
     name='huff',
-    version='1.9.16',
+    version='1.9.17',
     description='huff: Market Area Analysis in Python',
-    packages=find_packages(where="src"),
-    package_dir={"": "src"},
+    packages=find_packages(where="src") + find_packages(include=[
+        "examples",
+        "examples.*",
+        "tests",
+        "tests.*",
+    ]),
+    package_dir={
+        "": "src",
+        "examples": "examples",
+        "tests": "tests",
+    },
     include_package_data=True,
     long_description=read_README(),
     long_description_content_type='text/markdown',
@@ -19,6 +28,8 @@ setup(
     license_files=["LICENSE"],
     package_data={
         'huff': ['tests/data/*'],
+        'examples': ['data/*', 'data/**/*'],
+        'tests': ['data/*', 'data/**/*'],
     },
     install_requires=[
         'geopandas',

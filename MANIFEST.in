@@ -1,4 +1,8 @@
 include README.md
 include LICENSE
+
 recursive-include huff/tests/data *
 recursive-include tests/data *
+recursive-include examples/data *
+recursive-include examples *.py
+recursive-include tests *.py
