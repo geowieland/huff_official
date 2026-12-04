@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.9.17
-# Last update: 2026-12-03 20:09
+# Version:     1.9.18
+# Last update: 2026-12-04 18:47
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
 

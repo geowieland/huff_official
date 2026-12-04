@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.1.23
-# Last update: 2026-05-06 21:23
+# Version:     1.1.24
+# Last update: 2026-12-04 18:45
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
@@ -573,6 +573,6 @@ def print_modelfit(modelfit_results):
         if gof_key in config.GOODNESS_OF_FIT.keys():                        
         
             if modelfit_results[1][gof_value] is not None:
-                print(f"{gof_key:<{maxlen}}  {round(modelfit_results[1][gof_value], 2)}")
+                print(f"{gof_key:<{maxlen}}  {round(modelfit_results[1][gof_value], config.FLOAT_ROUND)}")
 
     return modelfit_results

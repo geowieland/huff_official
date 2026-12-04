@@ -54,7 +54,7 @@ cd huff_official
 pip install -e .
 ```
 
-The [examples/](https://github.com/geowieland/huff_official/tree/main/examples) directory contains examples of using the package.
+The [examples/](https://github.com/geowieland/huff_official/tree/main/src/huff/examples) directory contains examples of using the package.
 
 ## Scientific contributions
 

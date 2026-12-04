@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.9.9
-# Last update: 2026-11-09 17:51
+# Version:     1.9.10
+# Last update: 2026-12-04 18:45
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
@@ -5107,7 +5107,7 @@ class InteractionMatrix:
             
             if verbose:
                 print("OK")
-                print(f"Optimization via {method} algorithm succeeded with parameters: {', '.join(str(round(par, 3)) for par in param_results)}.")
+                print(f"Optimization via {method} algorithm succeeded with parameters: {', '.join(str(round(par, config.FLOAT_ROUND)) for par in param_results)}.")
    
         else:
             if verbose:
@@ -6704,7 +6704,7 @@ class HuffModel:
                         supply_locations_metadata["weighting"][(key+1)]["param"] = float(param)
                         
                 if verbose:
-                    print(f"Optimization via {method} algorithm succeeded with parameters: {', '.join(str(round(par, 3)) for par in param_results)}.")
+                    print(f"Optimization via {method} algorithm succeeded with parameters: {', '.join(str(round(par, config.FLOAT_ROUND)) for par in param_results)}.")
     
             else:
                    
@@ -9026,10 +9026,6 @@ def get_isochrones(
             [isochrones_gdf, isochrone_gdf],
             ignore_index=True
         )
-
-
-
-
 
     if len(no_isochrones_retrieved) > 0:
         print(f"WARNING: No isochrones were retrieved for {len(no_isochrones_retrieved)} input points. Unique IDs: {', '.join([str(entry) for entry in no_isochrones_retrieved])}.")
