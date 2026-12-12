@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.0.0
-# Last update: 2026-02-13 18:00
+# Version:     1.0.1
+# Last update: 2026-12-12 11:20
 # Copyright (c) 2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
@@ -36,6 +36,7 @@ Haslach_customer_origins = load_geodata(
 # Parameter 'location_type' states which type of data is imported (here: "origins")
 # Parameter 'unique_id' is the column with the unique identifier (here: "BEZEICHN")
 # Resulting object "Haslach_customer_origins" is of class CustomerOrigins
+# Data source: Wieland 2018 (https://www.eurogeojournal.eu/index.php/egj/article/view/41)
 
 # Defining market size of customer origins:
 Haslach_customer_origins.define_marketsize("pop")
@@ -65,6 +66,7 @@ Haslach_supermarkets = load_geodata(
     )
 # Parameter 'location_type' states which type of data is imported (here: "destinations")
 # Parameter 'unique_id' is the column with the unique identifier (here: "LFDNR")
+# Data source: Wieland 2018 (https://www.eurogeojournal.eu/index.php/egj/article/view/41)
 
 Haslach_supermarkets.define_attraction("VKF_qm")
 # Column with attraction variable (such as size) in the original data (here: "VKF_qm")

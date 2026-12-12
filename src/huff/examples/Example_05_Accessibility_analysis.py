@@ -4,12 +4,12 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.0.0
-# Last update: 2026-02-14 11:28
+# Version:     1.0.1
+# Last update: 2026-12-12 11:19
 # Copyright (c) 2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
-# This example shows a workflow of a Maximum Likelihood Huff model calibration:
+# This example shows a workflow of an accessibility analysis:
 # 1) Import city districts as customer origins
 # 2) Import pediatricians as supply locations
 # 3) Creating an interaction matrix based on customer origins and supply locations, including travel times
@@ -31,6 +31,7 @@ from huff.models import create_interaction_matrix
 
 Freiburg_Stadtbezirke_SHP = gp.read_file("data/Freiburg_Stadtbezirke_Point.shp")
 # Loading shapefile with districts (points)
+# Data source: Wieland 2018 (https://www.eurogeojournal.eu/index.php/egj/article/view/41)
 
 Freiburg_Stadtbezirke_Einwohner = pd.read_excel("data/Freiburg_Stadtbezirke_Einwohner.xlsx")
 Freiburg_Stadtbezirke_Einwohner["nr"] = Freiburg_Stadtbezirke_Einwohner["nr"].astype(str)
@@ -69,6 +70,7 @@ Freiburg_KuJAerzte = load_geodata(
     unique_id="LfdNr"
     )
 # Loading pediatricians in Freiburg (shapefile)
+# Data source: Wieland 2018 (https://www.eurogeojournal.eu/index.php/egj/article/view/41)
 
 
 # 3) Creating an interaction matrix based on customer origins and supply locations, including travel times

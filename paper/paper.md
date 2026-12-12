@@ -22,7 +22,7 @@ affiliations:
 - name: Freiburg, Germany
   index: 1
 
-date: 08 December 2026
+date: 12 December 2026
 bibliography: paper.bib
 ---
 
@@ -80,7 +80,7 @@ The `huff` library follows an object-oriented design. The class structure reflec
 
 ### Documentation
 
-The workflow of a basic Huff Model analysis (without empirical parameter estimation) in the `huff` package is illustrated in the *Examples* section of the package [README](https://github.com/geowieland/huff_official/blob/main/README.md). For advanced analyses (e.g., model calibration) and other package functionalities, the [examples](https://github.com/geowieland/huff_official/tree/main/src/huff/examples) folder in the `huff` [GitHub repository](http://www.github.com/geowieland/huff_official.git) contains commented `Python` scripts. Additionally, `huff` provides a methodological handbook as a [GitHub Pages site](https://geowieland.github.io/huff_official/). This manual documents the mathematical formulations and theoretical foundations of the implemented models and provides guidance on their application and interpretation. This combination of software, examples, and methodological documentation is intended to support reproducible and transparent application of the package in research.
+The workflow of a basic Huff Model analysis (without empirical parameter estimation) in the `huff` package is illustrated in the *Examples* section of the package [README](https://github.com/geowieland/huff_official/blob/main/README.md). For advanced analyses (e.g., model calibration) and other package functionalities, the [examples](https://github.com/geowieland/huff_official/tree/main/src/huff/examples) folder in the `huff` [GitHub repository](http://www.github.com/geowieland/huff_official.git) contains five commented `Python` scripts using real-world empirical data from scientific publications [@wieland2015; @wieland2018]. Additionally, `huff` provides a methodological handbook as a [GitHub Pages site](https://geowieland.github.io/huff_official/). This manual documents the mathematical formulations and theoretical foundations of the implemented models and provides guidance on their application and interpretation. This combination of software, examples, and methodological documentation is intended to support reproducible and transparent application of the package in research.
 
 
 ## Research impact statement
