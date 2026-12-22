@@ -19,10 +19,10 @@ authors:
   affiliation: 1
 
 affiliations:
-- name: Freiburg, Germany
+- name: Independent Researcher, Freiburg, Germany
   index: 1
 
-date: 04 December 2026
+date: 22 December 2026
 bibliography: paper.bib
 ---
 
@@ -38,7 +38,7 @@ Market area models, such as the *Huff Model* and its extensions, are used to est
 
 Market area models are used in economic geography, regional economics, geoinformation science, and marketing, enabling the analysis and forecasting of market areas and customer flows for retail and service locations. The most popular approach is the *Huff Model* [@huff1962; @huff1963; @huff1964] and its numerous extensions, such as the *Multiplicative Competitive Interaction (MCI) Model* [@nakanishi1974; @nakanishi1982; @cooper1983]. Typical research applications include examining the influence of marketing or location variables on consumer store choice, forecasting the revenue of new locations, or predicting the impact of new locations on existing ones [@debeule2014; @fittkau2004; @li2012; @mensing2018; @oruc2012; @suarezvega2015; @wieland2015; @wieland2018]. 
 
-In health geography, such models are used to analyse catchment areas with respect to medical practices and hospitals [@bai2023; @fuelop2011; @jia2016; @latruwe2023; @vonrhein2025; @wieland2018]. In both cases, methods for calculating spatial accessibility are used that are structurally related to market area models, such as the *Hansen Accessibility* [@hansen1959] and the *Two-Step Floating Catchment Area (2SFCA) Analysis* [@luo2003]. The two concepts are also increasingly being linked to methods for analyzing the supply structure and accessibility of health locations [@liu2022; @luo2014; @rauch2023; @subal2021]. These models are also applied to other contexts such as airports or recreation facilities [@wang2022; @wang2026]. 
+In health geography, such models are used to analyse catchment areas with respect to medical practices and hospitals [@bai2023; @fuelop2011; @jia2016; @latruwe2023; @vonrhein2025; @wieland2018a]. In both cases, methods for calculating spatial accessibility are used that are structurally related to market area models, such as the *Hansen Accessibility* [@hansen1959] and the *Two-Step Floating Catchment Area (2SFCA) Analysis* [@luo2003]. The two concepts are also increasingly being linked to methods for analyzing the supply structure and accessibility of health locations [@liu2022; @luo2014; @rauch2023; @subal2021]. These models are also applied to other contexts such as airports or recreation facilities [@wang2022; @wang2026]. 
 
 ### Challenges in application
 
@@ -78,23 +78,14 @@ The `huff` package is organized into a modular architecture that separates core 
 
 The `huff` library follows an object-oriented design. The class structure reflects the conceptual actors within a spatial market: Customer demand locations are represented by the `CustomerOrigins` class and supply locations by the `SupplyLocations` class. Their connection is established via an interaction matrix containing all possible origin-destination combinations and the corresponding data, such as travel costs and location attributes. It is created from the location data using the built-in function `create_interaction_matrix()` from the `models` module, resulting in an instance of the `InteractionMatrix` class. All implemented model analyses can be performed from an `InteractionMatrix` object, with the steps of the model calculations being methods of this class, e.g., `transport_costs()` for calculating distances or travel times, `probabilities()`, `flows()`, and `marketareas()` for Huff Model calculations, or `mci_fit()` for a MCI Model analysis. These methods return objects of specific classes for each model, e.g., `HuffModel` or `MCIModel`. This structure was chosen to ensure a consistent workflow and a unified data structure, regardless of the type of model analysis to be performed, since, from a conceptual standpoint, all probabilistic market area models (as well as the accessibility models mentioned above) are based on an interaction matrix. All mentioned classes include `summary()` and `plot()` methods. Any object contains time stamps for each change, which may be accessed with the `show_log()` method.
 
-### Example workflow
-
-A basic Huff Model analysis (without empirical parameter estimation) in the `huff` package consists of the following steps:  
-1. Load geospatial data of customer origins and supply locations  
-2. Define their attributes and weightings  
-3. Create an interaction matrix from origins and destinations, including the calculation of distances or travel times  
-4. Calculate utilities, regional market shares, and expected customer flows  
-5. Calculate total market areas of all supply locations  
-
 ### Documentation
 
-The workflow above is illustrated in the *Examples* section of the package [README](https://github.com/geowieland/huff_official/blob/main/README.md). For advanced analyses (e.g., model calibration) and other package functionalities, the [examples](https://github.com/geowieland/huff_official/tree/main/src/huff/examples) folder in the `huff` [GitHub repository](http://www.github.com/geowieland/huff_official.git) contains commented `Python` scripts. Additionally, `huff` provides a methodological handbook as a [GitHub Pages site](https://geowieland.github.io/huff_official/). This manual documents the mathematical formulations and theoretical foundations of the implemented models and provides guidance on their application and interpretation. This combination of software, examples, and methodological documentation is intended to support reproducible and transparent application of the package in research.
+The workflow of a basic Huff Model analysis (without empirical parameter estimation) in the `huff` package is illustrated in the *Examples* section of the package [README](https://github.com/geowieland/huff_official/blob/main/README.md). For advanced analyses (e.g., model calibration) and other package functionalities, the [examples](https://github.com/geowieland/huff_official/tree/main/src/huff/examples) folder in the `huff` [GitHub repository](http://www.github.com/geowieland/huff_official.git) contains five commented `Python` scripts using real-world empirical data from scientific publications [@wieland2015; @wieland2018]. Additionally, `huff` provides a methodological handbook as a [GitHub Pages site](https://geowieland.github.io/huff_official/). This manual documents the mathematical formulations and theoretical foundations of the implemented models and provides guidance on their application and interpretation. This combination of software, examples, and methodological documentation is intended to support reproducible and transparent application of the package in research.
 
 
 ## Research impact statement
 
-The `huff` package has already been used in a health geography project at Würzburg University Hospital to model the catchment areas for pediatric oncology care; one publication citing the package has resulted from this research project so far [@kapitza2026]. The library is actively used: since its first release in April 2025, it has been downloaded 52,247 times from the Python Package Index (source: [pepy.tech](https://pepy.tech/project/huff), accessed December 4, 2026).
+The `huff` package has already been used in a health geography project at Würzburg University Hospital to model the catchment areas for pediatric oncology care; one publication citing the package has resulted from this research project so far [@kapitza2026]. The library is actively used: since its first release in April 2025, it has been downloaded 56,162 times from the Python Package Index (source: [pepy.tech](https://pepy.tech/project/huff), accessed December 22, 2026).
 
 
 ## AI usage disclosure
