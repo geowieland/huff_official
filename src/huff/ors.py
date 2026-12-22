@@ -4,10 +4,19 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.5.11
-# Last update: 2026-11-09 17:52
+# Version:     1.5.12
+# Last update: 2026-12-08 07:15
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
+
+
+"""
+Please note that using the OpenRouteService API — which the huff package does — MANDATORILY requires an API key. 
+To obtain one, you must create an account at HeiGIT: https://account.heigit.org/signup. 
+The use of this API is subject to restrictions, which can be viewed here: https://giscience.github.io/openrouteservice/hosted-api-restrictions. 
+Alternatively, it is possible to set up your own ORS server instance locally, which is an approach that is explicitly 
+recommended by HeiGIT and described here: https://giscience.github.io/openrouteservice/run-instance/.
+"""
 
 
 import pandas as pd

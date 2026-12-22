@@ -95,6 +95,8 @@ pip install git+https://github.com/geowieland/huff_official.git
 
 (1) © openrouteservice.org by HeiGIT | Map data © OpenStreetMap contributors | https://openrouteservice.org/
 
+Please note that using the `OpenRouteService` API — which the `huff` package does — MANDATORILY requires an API key. To obtain one, you must create an account at [HeiGIT](https://account.heigit.org/signup). The use of this API is subject to restrictions, which can be viewed [here](https://giscience.github.io/openrouteservice/hosted-api-restrictions). Alternatively, it is possible to set up your own ORS server instance locally, which is an approach that is explicitly recommended by HeiGIT and described [here](https://giscience.github.io/openrouteservice/run-instance/).
+
 (2) © OpenStreetMap contributors | available under the Open Database License | https://www.openstreetmap.org/
 
 
