@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.5.32
-# Last update: 2026-10-20 19:03
+# Version:     1.5.33
+# Last update: 2026-12-26 20:11
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
@@ -38,10 +38,10 @@ def manhattan_distance(
     ----------
     source : list
         Geographic coordinates of the source location given as a list
-        (latitude, longitude) in decimal degrees.
+        (longitude, latitude) in decimal degrees.
     destination : list
         Geographic coordinates of the destination location given as a list
-        (latitude, longitude) in decimal degrees.
+        (longitude, latitude) in decimal degrees.
     unit : str, optional
         Unit of the returned distance. Supported values are:
         - ``"m"`` for meters (default)
@@ -55,12 +55,15 @@ def manhattan_distance(
 
     Examples
     --------
-    >>> manhattan_distance([52.52, 13.405], [48.8566, 2.3522])
-    877463.2
+    >>> manhattan_distance([13.405, 52.52], [2.3522, 48.8566])
+    1156487.5648582943
 
-    >>> manhattan_distance([52.52, 13.405], [48.8566, 2.3522], unit="mile")
-    545.37
+    >>> manhattan_distance([13.405, 52.52], [2.3522, 48.8566], unit="mile")
+    718.6098430774692
     """
+
+    if unit not in ["m", "mile"]:
+        raise ValueError("Parameter 'unit' must be either 'm' or 'mile'.")
 
     if source == destination:
         
@@ -97,10 +100,10 @@ def euclidean_distance(
     ----------
     source : list
         Geographic coordinates of the source location given as a list
-        (latitude, longitude) in decimal degrees.
+        (longitude, latitude) in decimal degrees.
     destination : list
         Geographic coordinates of the destination location given as a list
-        (latitude, longitude) in decimal degrees.
+        (longitude, latitude) in decimal degrees.
     unit : str, optional
         Unit of the returned distance. Supported values are:
         - ``"m"`` for meters (default)
@@ -114,15 +117,18 @@ def euclidean_distance(
 
     Examples
     --------
-    >>> euclidean_distance([52.52, 13.405], [48.8566, 2.3522])
-    878000.0
+    >>> euclidean_distance([13.405, 52.52], [2.3522, 48.8566])
+    878427.4199814905
 
-    >>> euclidean_distance([52.52, 13.405], [48.8566, 2.3522], unit="mile")
-    545.7
+    >>> euclidean_distance([13.405, 52.52], [2.3522, 48.8566], unit="mile")
+    545.8308499021279
     """
 
+    if unit not in ["m", "mile"]:
+        raise ValueError("Parameter 'unit' must be either 'm' or 'mile'.")
+    
     if source == destination:
-        
+
         distance = 0
 
     else:
@@ -132,7 +138,9 @@ def euclidean_distance(
             destination
             )
 
-        distance = 6378 * (acos(sin(lat1_r) * sin(lat2_r) + cos(lat1_r) * cos(lat2_r) * cos(lon2_r - lon1_r)))
+        value = (sin(lat1_r) * sin(lat2_r) + cos(lat1_r) * cos(lat2_r) * cos(lon2_r - lon1_r))
+        value = max(-1.0, min(1.0, value))
+        distance = 6378 * acos(value)
 
         if unit == "m": 
             distance = distance*1000
@@ -161,10 +169,10 @@ def distance_matrix(
     Parameters
     ----------
     sources : list
-        List of source coordinates given as (latitude, longitude) pairs in
+        List of source coordinates given as (longitude, latitude) pairs in
         decimal degrees.
     destinations : list
-        List of destination coordinates given as (latitude, longitude) pairs
+        List of destination coordinates given as (longitude, latitude) pairs
         in decimal degrees.
     sources_uid : list, optional
         List of unique identifiers for the source locations. If provided, its

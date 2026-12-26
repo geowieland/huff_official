@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com              
-# Version:     1.6.10
-# Last update: 2026-11-02 19:09
+# Version:     1.6.11
+# Last update: 2026-12-26 20:04
 # Copyright (c) 2024-2026 Thomas Wieland
 #-----------------------------------------------------------------------
 
@@ -40,28 +40,28 @@ Haslach_buf = Haslach.buffers(
 Haslach.summary()
 # Summary of customer origins
 
-# Haslach.plot(
-#     point_style = {
-#         "name": "Districts",
-#         "color": "black",
-#         "alpha": 1,
-#         "size": 15,
-#     },
-#     polygon_style = {
-#         "name": "Buffers",
-#         "color": {
-#             "buffer": {
-#                 500: "midnightblue", 
-#                 1000: "blue", 
-#                 1500: "dodgerblue",
-#                 }
-#             },            
-#         "alpha": 0.3
-#     },
-#     map_title = "Districts in Haslach with buffers",    
-# )
-# # Plot map of customer origins and assigned buffers, 
-# # both with user-defined layer styles
+Haslach.plot(
+    point_style = {
+        "name": "Districts",
+        "color": "black",
+        "alpha": 1,
+        "size": 15,
+    },
+    polygon_style = {
+        "name": "Buffers",
+        "color": {
+            "buffer": {
+                500: "midnightblue", 
+                1000: "blue", 
+                1500: "dodgerblue",
+                }
+            },            
+        "alpha": 0.3
+    },
+    map_title = "Districts in Haslach with buffers",    
+)
+# Plot map of customer origins and assigned buffers, 
+# both with user-defined layer styles
 
 Haslach.define_marketsize("pop")
 # Definition of market size variable
